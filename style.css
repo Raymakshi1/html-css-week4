@@ -1,0 +1,120 @@
+/* ========== Global Styles ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background: #fafafa;
+  color: #333;
+}
+
+/* ========== Header (Flexbox) ========== */
+.header {
+  background: #333;
+  color: #fff;
+  padding: 1rem 2rem;
+  
+  /* Flexbox layout for header */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 1.8rem;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.nav a:hover {
+  color: #ffd700;
+}
+
+/* ========== Hero Section ========== */
+.hero {
+  padding: 3rem 2rem;
+  text-align: center;
+  background: #f4f4f4;
+}
+
+/* ========== Main Content (Grid) ========== */
+.main-content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Desktop: 3 columns */
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.card {
+  background: #ddd;
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+/* ========== Footer ========== */
+.footer {
+  background: #333;
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+/* ========== Media Queries ========== */
+
+/* Tablet breakpoint */
+@media (max-width: 900px) {
+  .main-content {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns */
+    gap: 1rem;
+  }
+
+  .header {
+    padding: 1rem;
+  }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  /* Main grid collapses to single column */
+  .main-content {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  /* Hide less important link on mobile */
+  .hide-mobile {
+    display: none;
+  }
+}
